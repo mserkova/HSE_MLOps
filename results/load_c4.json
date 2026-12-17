@@ -1,0 +1,55 @@
+{
+  "concurrency": 4,
+  "results": [
+    {
+      "i": 0,
+      "status": 200,
+      "elapsed": 1.898
+    },
+    {
+      "i": 1,
+      "status": 200,
+      "elapsed": 2.316
+    },
+    {
+      "i": 2,
+      "status": 200,
+      "elapsed": 3.749
+    },
+    {
+      "i": 3,
+      "status": 200,
+      "elapsed": 3.005
+    },
+    {
+      "i": 4,
+      "status": 200,
+      "elapsed": 3.515
+    },
+    {
+      "i": 5,
+      "status": 200,
+      "elapsed": 4.037
+    },
+    {
+      "i": 6,
+      "status": 200,
+      "elapsed": 3.855
+    },
+    {
+      "i": 7,
+      "status": 200,
+      "elapsed": 4.162
+    },
+    {
+      "i": 8,
+      "status": 200,
+      "elapsed": 3.657
+    },
+    {
+      "i": 9,
+      "status": 200,
+      "elapsed": 3.347
+    }
+  ]
+}

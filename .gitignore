@@ -1,0 +1,21 @@
+# Секреты и окружение
+.env
+*.env
+!.env.example
+
+# Модели
+models/
+*.gguf
+.models/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Docker
+*.log
+.DS_Store

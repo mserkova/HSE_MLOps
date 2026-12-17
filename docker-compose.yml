@@ -1,0 +1,64 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus
+      POSTGRES_DB: nimbusdesk
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbusdesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  domain:
+    build: .
+    command: uvicorn nimbus.api.domain:app --host 0.0.0.0 --port 8100
+    environment:
+      - DATABASE_URL=postgresql://nimbus:nimbus@db:5432/nimbusdesk
+    ports:
+      - "8100:8100"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data:ro  
+
+  agent:
+    build: .
+    command: uvicorn nimbus.api.agent:app --host 0.0.0.0 --port 8000
+    environment:
+      - DATABASE_URL=postgresql://nimbus:nimbus@db:5432/nimbusdesk
+      - DOMAIN_URL=http://domain:8100
+      - LLM_BASE_URL=${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      - LLM_MODEL=${LLM_MODEL:-qwen2.5:7b}
+      - LLM_API_KEY=${LLM_API_KEY:-ollama}
+      - EMBEDDING_BASE_URL=${EMBEDDING_BASE_URL:-http://host.docker.internal:8080/v1}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-bge-m3}
+      - EMBEDDING_API_KEY=${EMBEDDING_API_KEY:-ollama}
+      - TOKEN_ALICE=${TOKEN_ALICE:-tok-alice}
+      - TOKEN_ANTON=${TOKEN_ANTON:-tok-anton}
+      - TOKEN_OLGA=${TOKEN_OLGA:-tok-olga}
+      - TOKEN_BORIS=${TOKEN_BORIS:-tok-boris}
+      - CONFIG=${CONFIG:-baseline}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      domain:
+        condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data:ro
+      - ./results:/app/results
+    
+volumes:
+  pgdata:
+
+  
